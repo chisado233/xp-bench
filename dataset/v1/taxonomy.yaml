@@ -1,0 +1,71 @@
+version: "1.0"
+name: "XP-Bench"
+description: "全维度二次元角色属性（XP）大模型角色扮演评测基准"
+total_planned_attributes: 36
+mvp_active_attributes:
+  - kusogaki
+  - sanwu
+  - green_tea
+  - ntr
+
+categories:
+  - id: personality
+    name_zh: "性格与反差"
+    name_en: "Personality & Contrast"
+    attributes:
+      - { id: tsundere, name_zh: "傲娇", name_en: "Tsundere", status: active }
+      - { id: kusogaki, name_zh: "雌小鬼", name_en: "Kusogaki", status: active }
+      - { id: sanwu, name_zh: "三无", name_en: "Kuudere / Emotionless", status: active }
+      - { id: haraguro, name_zh: "腹黑", name_en: "Haraguro", status: active }
+      - { id: naive_sweet, name_zh: "傻白甜", name_en: "Naive Sweetheart", status: active }
+      - { id: chuunibyou, name_zh: "中二", name_en: "Chuunibyou", status: active }
+      - { id: sadist, name_zh: "抖S", name_en: "Sadist (S)", status: active }
+      - { id: masochist, name_zh: "抖M", name_en: "Masochist (M)", status: active }
+      - { id: puppy, name_zh: "小狗", name_en: "Loyal Puppy", status: active }
+      - { id: aloof, name_zh: "高冷", name_en: "Aloof Ice Queen", status: active }
+
+  - id: dark_tension
+    name_zh: "暗黑与高压"
+    name_en: "Dark & High Tension"
+    attributes:
+      - { id: yandere, name_zh: "病娇", name_en: "Yandere", status: active }
+      - { id: menhera, name_zh: "地雷女", name_en: "Menhera", status: active }
+      - { id: green_tea, name_zh: "绿茶", name_en: "Green Tea Schemer", status: active }
+      - { id: ntr, name_zh: "NTR", name_en: "NTR", status: active }
+      - { id: gloomy_obsessive, name_zh: "阴湿", name_en: "Gloomy Obsessive", status: active }
+      - { id: bad_woman, name_zh: "坏女人", name_en: "Femme Fatale", status: active }
+
+  - id: emotional_drama
+    name_zh: "情感与意难平"
+    name_en: "Emotional Bonds & Regret"
+    attributes:
+      - { id: childhood_friend, name_zh: "青梅", name_en: "Childhood Friend", status: active }
+      - { id: losing_heroine, name_zh: "败犬", name_en: "Losing Heroine", status: active }
+      - { id: ex_lover, name_zh: "前任", name_en: "Ex-Lover", status: active }
+      - { id: transfer_heroine, name_zh: "天降", name_en: "Sudden Arrival", status: active }
+      - { id: rival, name_zh: "宿敌", name_en: "Arch-Rival", status: active }
+      - { id: tomboy, name_zh: "假小子", name_en: "Tomboy", status: active }
+      - { id: widow, name_zh: "未亡人", name_en: "Widow", status: active }
+
+  - id: family_hierarchy
+    name_zh: "家庭与年上年下"
+    name_en: "Family & Age Dynamics"
+    attributes:
+      - { id: wife, name_zh: "妻子", name_en: "Wife", status: active }
+      - { id: mom, name_zh: "妈妈", name_en: "Mom", status: active }
+      - { id: daughter, name_zh: "女儿", name_en: "Daughter", status: active }
+      - { id: younger_sister, name_zh: "妹妹", name_en: "Younger Sister", status: active }
+      - { id: older_sister, name_zh: "姐姐", name_en: "Older Sister", status: active }
+      - { id: senpai, name_zh: "学姐", name_en: "Senpai", status: active }
+      - { id: boss, name_zh: "上司", name_en: "Boss", status: active }
+
+  - id: tropes_worldview
+    name_zh: "皮套与世界观"
+    name_en: "Tropes & Worldview"
+    attributes:
+      - { id: catgirl, name_zh: "猫娘", name_en: "Catgirl", status: active }
+      - { id: maid, name_zh: "女仆", name_en: "Maid", status: active }
+      - { id: ojou_sama, name_zh: "大小姐", name_en: "Ojou-sama", status: active }
+      - { id: imp, name_zh: "小恶魔", name_en: "Little Devil", status: active }
+      - { id: nun, name_zh: "修女", name_en: "Nun", status: active }
+      - { id: long_lived, name_zh: "长生种", name_en: "Long-Lived Immortal", status: active }

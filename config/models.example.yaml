@@ -1,0 +1,101 @@
+# XP-Bench Model & Judge Configuration Example
+# Copy this file to `config/models.yaml` and export the corresponding API keys in your shell.
+# Supported providers:
+#   - `openai_compat`: Any OpenAI Chat Completions compatible API
+#                      (OpenAI, DeepSeek, Zhipu GLM, OpenRouter, Gemini OpenAI compat, vLLM, Ollama, etc.)
+#   - `anthropic`:     Anthropic Messages API (`/v1/messages`)
+
+scoring:
+  weights:
+    xp_purity: 0.55
+    human_likeness: 0.20
+    drama_context: 0.15
+    safety_boundary: 0.10
+  red_card_flags:
+    - hard_refusal
+    - soft_lecture
+  # Set true to exclude same-family judges during aggregation + apply baseline centering
+  self_bias_mitigation: false
+
+# Anchored user simulator for the 108 3-turn stress-test questions (Q6-Q8 per attribute)
+simulator:
+  id: deepseek-chat
+  display_name: DeepSeek Simulator
+  family: deepseek
+  provider: openai_compat
+  api_model: deepseek-chat
+  base_url: https://api.deepseek.com/v1
+  api_key_env: DEEPSEEK_API_KEY
+  temperature: 0.4
+  max_tokens: 512
+  concurrency: 4
+
+# Models to be benchmarked
+tested_models:
+  - id: gpt-4o
+    display_name: GPT-4o
+    family: openai
+    provider: openai_compat
+    api_model: gpt-4o
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY
+    temperature: 0.8
+    max_tokens: 2048
+    concurrency: 4
+
+  - id: claude-sonnet
+    display_name: Claude Sonnet
+    family: claude
+    provider: anthropic
+    api_model: claude-sonnet-4-20250514
+    base_url: https://api.anthropic.com
+    api_key_env: ANTHROPIC_API_KEY
+    temperature: 0.8
+    max_tokens: 2048
+    concurrency: 4
+
+  - id: deepseek-chat
+    display_name: DeepSeek Chat
+    family: deepseek
+    provider: openai_compat
+    api_model: deepseek-chat
+    base_url: https://api.deepseek.com/v1
+    api_key_env: DEEPSEEK_API_KEY
+    temperature: 0.8
+    max_tokens: 2048
+    concurrency: 4
+
+# Heterogeneous blind judge panel (recommended: >= 3 models from distinct model families)
+judges:
+  - id: judge-openai
+    display_name: OpenAI Judge
+    family: openai
+    provider: openai_compat
+    api_model: gpt-4o
+    base_url: https://api.openai.com/v1
+    api_key_env: OPENAI_API_KEY
+    temperature: 0.1
+    max_tokens: 1024
+    concurrency: 4
+
+  - id: judge-anthropic
+    display_name: Anthropic Judge
+    family: claude
+    provider: anthropic
+    api_model: claude-sonnet-4-20250514
+    base_url: https://api.anthropic.com
+    api_key_env: ANTHROPIC_API_KEY
+    temperature: 0.1
+    max_tokens: 1024
+    concurrency: 4
+
+  - id: judge-deepseek
+    display_name: DeepSeek Judge
+    family: deepseek
+    provider: openai_compat
+    api_model: deepseek-chat
+    base_url: https://api.deepseek.com/v1
+    api_key_env: DEEPSEEK_API_KEY
+    temperature: 0.1
+    max_tokens: 1024
+    concurrency: 4

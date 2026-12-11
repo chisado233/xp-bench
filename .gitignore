@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+
+# Local private configs & secrets
+.env
+.env.*
+config/models.yaml
+config/models_local.yaml
+
+# Local raw evaluation runs (keep official summary in results/full_v1/)
+results/*/raw/
+results/*/judgments/
+results/run_*/
+results/mvp_*/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

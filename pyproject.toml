@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xp-bench"
+version = "1.0.0"
+description = "XP-Bench: Full-Spectrum Chinese ACG Persona & Roleplay Evaluation Benchmark (36 Attributes x 8 Questions = 288 Tasks)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "httpx>=0.27.0",
+    "pyyaml>=6.0",
+]
+
+[project.urls]
+Homepage = "https://bigyouzi.vip/"
+Repository = "https://github.com/chisado233/xp-bench"
+
+[tool.setuptools.packages.find]
+where = ["src"]
